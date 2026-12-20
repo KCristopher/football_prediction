@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Testing cache
+.pytest_cache/
+.coverage
+
+# MLflow local artifacts
+mlruns/
+mlartifacts/
+
+# Logs
+*.log
+
+# Windows system files
+Thumbs.db
+Desktop.ini
