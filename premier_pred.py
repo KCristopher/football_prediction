@@ -58,12 +58,6 @@ This dataset contains data of every game from the 2018-2019 season in the Englis
 | AR        | Number of red cards received by away team     |
 """
 
-!pip install manipulating_data
-
-!pip install lazypredict
-
-!pip install optuna
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
