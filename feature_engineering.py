@@ -2,6 +2,27 @@ import pandas as pd
 import numpy as np
 
 
+def ensure_datetime(df, date_col='Date'):
+    
+    df = df.copy()
+
+    if date_col not in df.columns:
+        raise ValueError(f"Missing column: {date_col}")
+
+    if not pd.api.types.is_datetime64_any_dtype(df[date_col]):
+        df[date_col] = pd.to_datetime(
+            df[date_col],
+            dayfirst=True,
+            errors='raise'
+        )
+
+    if df[date_col].isna().any():
+        raise ValueError(f"{date_col} contains missing dates.")
+
+    return df
+
+
+
 def get_subjective_result_col(team_df, home_col_name = 'HomeTeam', away_col_name = 'AwayTeam', outcome_col_name = 'FTR'):
     """
     Returns a DataFrame with an additional column 'subjective_result' indicating the subjective outcome (Win, Draw, Loss)
@@ -103,7 +124,7 @@ def num_outcomes_last_n_games(df, outcome = 'W', n=5):
 
 def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
                                         away_col_name = 'AwayTeam', outcome_col_name = 'FTR',\
-                                        outcome = 'W', n=5, ordering_col = 'DateNum'):
+                                        outcome = 'W', n=5, ordering_col = 'Date'):
     """
     Applies the num_outcomes_last_n_games function to each team in the dataset and returns a DataFrame with the results.
 
@@ -129,6 +150,8 @@ def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
     """
 
     dataframe = frame.copy()
+    ensure_datetime(dataframe, date_col = ordering_col)
+    dataframe = dataframe.sort_values(by = ordering_col)
 
     teams = []
     seen = set()
@@ -157,8 +180,8 @@ def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
     merged_data.drop(merged_data.filter(regex='_y$').columns, axis=1, inplace=True)
     merged_data.index = [*range(len(merged_data))]
 
-    duplicate_data =  merged_data[ merged_data.duplicated( subset = ['DateNum', 'HomeTeam', 'AwayTeam'], keep = False ) ]\
-        .sort_values(by = ['DateNum', 'HomeTeam', 'AwayTeam'])
+    duplicate_data =  merged_data[ merged_data.duplicated( subset = ['Date', 'HomeTeam', 'AwayTeam'], keep = False ) ]\
+        .sort_values(by = ['Date', 'HomeTeam', 'AwayTeam'])
 
     for o in outcome :
 
@@ -172,7 +195,7 @@ def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
         duplicate_data['home_num_{}_last_5'.format(o)] = duplicate_data['home_num_{}_last_5'.format(o)].bfill()
         duplicate_data['away_num_{}_last_5'.format(o)] = duplicate_data['away_num_{}_last_5'.format(o)].ffill()
 
-    result = duplicate_data.drop_duplicates( subset = ['DateNum','HomeTeam', 'AwayTeam'] )
+    result = duplicate_data.drop_duplicates( subset = ['Date','HomeTeam', 'AwayTeam'] )
 
     return result
 
