@@ -555,8 +555,8 @@ def get_running_totals_of_features(df, col_names, n = 5, home_col_name = 'HomeTe
     return big_frame [ outset_cols + predictive_cols ]
 
 def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n = 5, home_col_name = 'HomeTeam', away_col_name = 'AwayTeam',\
-                                   every_col = False, features_only = False, col_order_by = "DateNum", outcome_col_name = 'FTR',\
-                                        outcome = 'W', ordering_col = 'DateNum', only_outcomes = False, drop_helper_cols = True) :
+                                   every_col = False, features_only = False, col_order_by = "Date", outcome_col_name = 'FTR',\
+                                        outcome = 'W', ordering_col = 'Date', only_outcomes = False, drop_helper_cols = True) :
     """
     Perform feature engineering on training and test datasets.
 
@@ -579,13 +579,13 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
     features_only : bool, optional
         Whether to return only the engineered features (default is False).
     col_order_by : str, optional
-        Column name to order the dataset by (default is 'DateNum').
+        Column name to order the dataset by (default is 'Date').
     outcome_col_name : str, optional
         Column name representing the outcome of the game (default is 'FTR').
     outcome : str, optional
         Specific outcome to consider (default is 'W').
     ordering_col : str, optional
-        Column name to order the dataset by (default is 'DateNum').
+        Column name to order the dataset by (default is 'Date').
 
     Returns
     -------
@@ -607,21 +607,33 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
 
     dataset_train = dataset_train.copy()
     dataset_test = dataset_test.copy()
-    frames = [ dataset_train, dataset_test ]
+
+    dataset_train = ensure_datetime(dataset_train, date_col = ordering_col)
+    dataset_test = ensure_datetime(dataset_test, date_col = ordering_col)
+
+    keys = ['Date', 'HomeTeam', 'AwayTeam']
+    # 1. Preserve match
+    train_keys = dataset_train[keys].copy()
+    test_keys = dataset_test[keys].copy()
+
+    # 2. Combine datasets
+    combined = pd.concat(
+        [dataset_train, dataset_test],
+        ignore_index=True
+    )
+
+    # 3. Sort chronologically
+    combined = combined.sort_values(keys)
 
 
-    dataset_train_with_outcomes, dataset_test_with_outcomes =\
-    [ num_outcomes_last_n_games_wholesale(frame = frame, home_col_name = home_col_name, away_col_name = away_col_name, outcome_col_name = outcome_col_name,\
-                                          outcome = outcome, n = n, ordering_col = ordering_col) for frame in frames ]
+    combined_with_outcomes = num_outcomes_last_n_games_wholesale(frame = combined, home_col_name = home_col_name, away_col_name = away_col_name, outcome_col_name = outcome_col_name,\
+                                          outcome = outcome, n = n, ordering_col = ordering_col)
 
-    dataset_train_with_outcomes['Game'] = dataset_train_with_outcomes['Date'] + ' - ' + dataset_train_with_outcomes['HomeTeam'] + ' : ' + dataset_train_with_outcomes['AwayTeam']
-    dataset_train_with_outcomes.set_index('Game', inplace=True)
+    combined_with_outcomes['Game'] = combined_with_outcomes['Date'].dt.strftime('%Y-%m-%d') +\
+        ' - ' + combined_with_outcomes['HomeTeam'] + ' : ' + combined_with_outcomes['AwayTeam']
+    combined_with_outcomes.set_index('Game', inplace=True)
 
-    dataset_test_with_outcomes['Game'] = dataset_test_with_outcomes['Date'] + ' - ' + dataset_test_with_outcomes['HomeTeam'] + ' : ' + dataset_test_with_outcomes['AwayTeam']
-    dataset_test_with_outcomes.set_index('Game', inplace=True)
-
-    dataset_train_with_outcomes.dropna(inplace = True)
-    dataset_test_with_outcomes.dropna(inplace = True)
+    combined_with_outcomes.dropna(inplace = True)
 
 
     if only_outcomes :
