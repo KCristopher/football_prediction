@@ -468,7 +468,7 @@ def convert_frame_with_two_rows_per_game_to_frame_with_one_row_per_game(frame, d
     return frame
 
 def get_running_totals_of_features(df, col_names, n = 5, home_col_name = 'HomeTeam', away_col_name = 'AwayTeam',\
-                                   every_col = False, features_only = False, col_order_by = "DateNum", drop_helper_cols = True) :
+                                   every_col = False, features_only = False, col_order_by = "Date", drop_helper_cols = True) :
     """
     Calculate running totals of specified features for home and away teams over a given number of past games.
 
@@ -490,7 +490,7 @@ def get_running_totals_of_features(df, col_names, n = 5, home_col_name = 'HomeTe
     features_only : bool, optional
         If True, return only the columns with running totals plus essential columns identifying each game (default is False).
     col_order_by : str, optional
-        The column name to order the dataframe by before calculating running totals (default is 'DateNum').
+        The column name to order the dataframe by before calculating running totals (default is 'Date').
 
     Returns
     -------
@@ -516,6 +516,8 @@ def get_running_totals_of_features(df, col_names, n = 5, home_col_name = 'HomeTe
 
     teams = set( df.HomeTeam.unique().tolist() + df.AwayTeam.unique().tolist() )
     df = df.copy()
+    df = ensure_datetime(df, date_col = col_order_by)
+    df = df.sort_values(by = col_order_by)
 
     home_columns = [c for c in col_names if "H" in c]
     away_columns = [c for c in col_names if "A" in c]
@@ -532,7 +534,7 @@ def get_running_totals_of_features(df, col_names, n = 5, home_col_name = 'HomeTe
     big_frame = convert_frame_with_two_rows_per_game_to_frame_with_one_row_per_game( frame = big_frame, drop_helper_cols = drop_helper_cols )
 
 
-    big_frame = big_frame.sort_values(by = ['DateNum', 'HomeTeam', 'AwayTeam'])
+    big_frame = big_frame.sort_values(by = ['Date', 'HomeTeam', 'AwayTeam'])
 
 
     if every_col :
