@@ -352,9 +352,10 @@ def get_scored_sth_conceded_sth_columns_for_every_team(df, col_names, n = 5, hom
     The function assumes that the input dataframe has a suitable column for sorting purposes. By default, column 'DateNum' is used.
     The function will raise an assertion error if the output dataframe does not have twice the number of rows as the input dataframe.
     """
+    df = ensure_datetime(df, date_col='Date')
 
     if col_order_by is None :
-      col_order_by = ['DateNum', 'HomeTeam', 'AwayTeam']
+      col_order_by = ['Date', 'HomeTeam', 'AwayTeam']
 
     start_length = df.shape[0]
 
