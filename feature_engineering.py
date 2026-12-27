@@ -150,7 +150,7 @@ def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
     """
 
     dataframe = frame.copy()
-    ensure_datetime(dataframe, date_col = ordering_col)
+    dataframe = ensure_datetime(dataframe, date_col = ordering_col)
     dataframe = dataframe.sort_values(by = ordering_col)
 
     teams = []
