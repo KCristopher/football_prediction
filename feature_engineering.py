@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import glob
 
 
 def ensure_datetime(df, date_col='Date'):
@@ -639,11 +640,13 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
     if only_outcomes :
 
         subset = ["Date", "HomeTeam", "AwayTeam", "FTR"]
+        
+        train = combined_with_outcomes.merge(train_keys, on=keys, validate='one_to_one')
+        test = combined_with_outcomes.merge(test_keys, on=keys, validate='one_to_one')
 
-        print("In perform_feture_engineering the shape of output training dataset is {}".format(dataset_train_with_outcomes.shape))
+        print("In perform_feture_engineering the shape of output training dataset is {}".format(train.shape))
 
-        return dataset_train_with_outcomes.dropna().drop_duplicates(subset = subset),\
-        dataset_test_with_outcomes.dropna().drop_duplicates(subset = subset)
+        return train.dropna().drop_duplicates(subset = subset), test.dropna().drop_duplicates(subset = subset)
 
     dataframes = [ dataset_train_with_outcomes, dataset_test_with_outcomes ]
 
@@ -703,3 +706,19 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
     print("In perform_feture_engineering the shape of output training dataset is {}".format(dataset_train_with_running_tot.shape))
 
     return dataset_train_with_running_tot, y_train, dataset_test_with_running_tot, y_test
+
+train_paths = glob.glob("./trainset_*.csv")
+test_paths = glob.glob("./testset_*.csv")
+trainset = pd.read_csv(train_paths[0])
+testset = pd.read_csv(test_paths[0])
+
+# print('\n', trainset.head(), '\n')
+# print('\n', testset.head(), '\n')
+
+# X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
+#                                                                               features_only=True, only_outcomes = True)
+
+# # X_train_run_tot, y_train, X_test_run_tot, y_test if only_outcomes False
+# print('\n', X_train_run_tot.head(), '\n')
+city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
+print('\n', city, '\n')
