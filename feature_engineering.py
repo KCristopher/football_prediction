@@ -176,29 +176,48 @@ def num_outcomes_last_n_games_wholesale(frame, home_col_name = 'HomeTeam',\
                                                    n=n)\
                         for t in teams_subj_outcomes_frames ]
 
-    whole_data = pd.concat(teams_data_ready, axis = 0)
-    merged_data = pd.merge(dataframe, whole_data, on=[home_col_name, away_col_name, ordering_col], how='left', suffixes=('', '_y'))
-    merged_data.drop(merged_data.filter(regex='_y$').columns, axis=1, inplace=True)
-    merged_data.index = [*range(len(merged_data))]
+    whole_data = pd.concat(teams_data_ready, ignore_index=True)
 
-    duplicate_data =  merged_data[ merged_data.duplicated( subset = ['Date', 'HomeTeam', 'AwayTeam'], keep = False ) ]\
-        .sort_values(by = ['Date', 'HomeTeam', 'AwayTeam'])
+    keys = [home_col_name, away_col_name, ordering_col]
 
-    for o in outcome :
+    result = dataframe.copy()
 
-        for idx, row  in duplicate_data.iterrows() :
-            if row['whose_num_{}_last_5'.format(o)] == row['HomeTeam'] :
-                duplicate_data.loc[idx, 'home_num_{}_last_5'.format(o)] = row['num_{}_last_5'.format(o)]
+    outcomes = [outcome] if isinstance(outcome, str) else outcome
 
-            elif row['whose_num_{}_last_5'.format(o)] == row['AwayTeam'] :
-                duplicate_data.loc[idx, 'away_num_{}_last_5'.format(o)] = row['num_{}_last_5'.format(o)]
+    for o in outcomes:
 
-        duplicate_data['home_num_{}_last_5'.format(o)] = duplicate_data['home_num_{}_last_5'.format(o)].bfill()
-        duplicate_data['away_num_{}_last_5'.format(o)] = duplicate_data['away_num_{}_last_5'.format(o)].ffill()
+        feature_col = f'num_{o}_last_{n}'
+        whose_col = f'whose_num_{o}_last_{n}'
 
-    result = duplicate_data.drop_duplicates( subset = ['Date','HomeTeam', 'AwayTeam'] )
+        home_features = whole_data.loc[
+            whole_data[whose_col] == whole_data[home_col_name],
+            keys + [feature_col]
+        ].rename(columns={
+            feature_col: f'home_{feature_col}'
+        })
 
-    return result
+        away_features = whole_data.loc[
+            whole_data[whose_col] == whole_data[away_col_name],
+            keys + [feature_col]
+        ].rename(columns={
+            feature_col: f'away_{feature_col}'
+        })
+
+        result = result.merge(
+            home_features,
+            on=keys,
+            how='left',
+            validate='one_to_one'
+        )
+
+        result = result.merge(
+            away_features,
+            on=keys,
+            how='left',
+            validate='one_to_one'
+        )
+
+    return result.reset_index(drop=True)
 
 def get_scored_sth_conceded_sth_columns(team_df, col_names : list, home_col_name = 'HomeTeam', away_col_name = 'AwayTeam') :
 
@@ -715,10 +734,10 @@ testset = pd.read_csv(test_paths[0])
 # print('\n', trainset.head(), '\n')
 # print('\n', testset.head(), '\n')
 
-# X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
-#                                                                               features_only=True, only_outcomes = True)
+X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
+                                                                               features_only=True, only_outcomes = True)
 
 # # X_train_run_tot, y_train, X_test_run_tot, y_test if only_outcomes False
-# print('\n', X_train_run_tot.head(), '\n')
-city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
-print('\n', city, '\n')
+print('\n', X_train_run_tot.head(), '\n')
+# city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
+# print('\n', city, '\n')
