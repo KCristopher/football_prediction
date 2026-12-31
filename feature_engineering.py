@@ -667,54 +667,50 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
 
         return train.dropna().drop_duplicates(subset = subset), test.dropna().drop_duplicates(subset = subset)
 
-    dataframes = [ dataset_train_with_outcomes, dataset_test_with_outcomes ]
+   
 
-    assert dataset_train_with_outcomes.shape[0] == 197, "We got unexpected number ({}) of records in the training dataset !"\
-        .format(dataset_train_with_outcomes.shape[0])
-
-
-    dataset_train_with_running_tot, dataset_test_with_running_tot =\
-    [ get_running_totals_of_features(df = frame, col_names = col_names, n = n, home_col_name = home_col_name, away_col_name = away_col_name,\
-                                     every_col = every_col, features_only = features_only,\
-                                     col_order_by = ordering_col ) for frame in frames ]
+    # assert dataset_train_with_outcomes.shape[0] == 197, "We got unexpected number ({}) of records in the training dataset !"\
+    #     .format(dataset_train_with_outcomes.shape[0])
 
 
-    datasets = [ dataset_train_with_running_tot, dataset_test_with_running_tot ]
+    dataset_with_running_tot = get_running_totals_of_features(df = combined, col_names = col_names, n = n, home_col_name = home_col_name, away_col_name = away_col_name,\
+                                     every_col = every_col, features_only = features_only, col_order_by = ordering_col )
+    
+    old_shape = dataset_with_running_tot.shape
+    dataset_with_running_tot = dataset_with_running_tot.drop_duplicates(subset = ['Date', 'HomeTeam', 'AwayTeam'])
+    dataset_with_running_tot['Game'] = dataset_with_running_tot['Date'].dt.strftime('%Y-%m-%d') + ' - ' + dataset_with_running_tot['HomeTeam']\
+        + ' : ' + dataset_with_running_tot['AwayTeam']
+    dataset_with_running_tot.set_index('Game', inplace=True)
 
-    labels_train_test = [ ]
-    datasets_new = [ ]
-
-
-
-    for i, d in enumerate(datasets) :
-        old_shape = d.shape
-        d = d.drop_duplicates(subset = ['DateNum', 'HomeTeam', 'AwayTeam'])
-        d['Game'] = d['Date'] + ' - ' + d['HomeTeam'] + ' : ' + d['AwayTeam']
-        d.set_index('Game', inplace=True)
-
-        d.dropna(inplace = True)
-
-        labels_train_test.append( d['FTR'].copy() )
-
-        d.drop('FTR', axis = 1, inplace = True)
-
-        datasets_new.append(d)
-        print("The shape of old dataset was {} and the shape of the new one is {}".format( old_shape, datasets_new[i].shape ) )
+    dataset_with_running_tot.dropna(inplace = True)
+    
+    print("The shape of old dataset was {} and the shape of the new one is {}".format( old_shape, dataset_with_running_tot.shape ) )
 
 
-    y_train, y_test = labels_train_test
-    dataset_train_with_running_tot, dataset_test_with_running_tot = datasets_new
+    
+    
 
-    dataset_train_with_outcomes.drop('FTR', axis = 1, inplace = True)
-    dataset_test_with_outcomes.drop('FTR', axis = 1, inplace = True)
+    
 
-    dataset_train_with_running_tot = pd.merge(dataset_train_with_running_tot, dataset_train_with_outcomes, left_index=True, right_index=True)
-    dataset_test_with_running_tot = pd.merge(dataset_test_with_running_tot, dataset_test_with_outcomes, left_index=True, right_index=True)
+    dataset_with_run_tot_plus_outcomes = pd.merge(dataset_with_running_tot, combined_with_outcomes, left_index=True, right_index=True)
 
-    predictive_cols = [c for c in dataset_train_with_running_tot.columns if  ( c.endswith("_last_{}".format( n ) ) ) and ( ( 'home' in c ) or ( 'away' in c ) ) ]
+    predictive_cols = [c for c in dataset_with_run_tot_plus_outcomes.columns if\
+                       ( c.endswith("_last_{}".format( n ) ) ) and ( ( 'home' in c ) or ( 'away' in c ) ) ]
+
+    dataset_with_run_tot_plus_outcomes = dataset_with_run_tot_plus_outcomes\
+        .loc[:, ~dataset_with_run_tot_plus_outcomes.columns.str.endswith('_y')]
+    dataset_with_run_tot_plus_outcomes.columns = dataset_with_run_tot_plus_outcomes.columns.str.replace(r'_x$', '', regex=True)
+
+    train = dataset_with_run_tot_plus_outcomes.merge(train_keys, on=keys, validate='one_to_one')
+    test = dataset_with_run_tot_plus_outcomes.merge(test_keys, on=keys, validate='one_to_one')
+
+    y_train = train[outcome_col_name].copy()
+    y_test = test[outcome_col_name].copy()
+    train.drop(columns = [outcome_col_name], inplace = True)
+    test.drop(columns = [outcome_col_name], inplace = True)
 
     if features_only :
-      return dataset_train_with_running_tot[ predictive_cols ], y_train, dataset_test_with_running_tot[ predictive_cols ], y_test
+      return train[ predictive_cols ], y_train, test[ predictive_cols ], y_test
       #d.drop(columns = ['Date', 'DateNum', 'HomeTeam', 'AwayTeam'], axis = 1, inplace = True)
 
 
@@ -722,9 +718,9 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
     #if features_only :
      #   return big_frame [ ["Date", "DateNum", "HomeTeam", "AwayTeam"] + predictive_cols + ["FTR"] ]
 
-    print("In perform_feture_engineering the shape of output training dataset is {}".format(dataset_train_with_running_tot.shape))
+    print("In perform_feture_engineering the shape of output training dataset is {}".format(dataset_with_run_tot_plus_outcomes.shape))
 
-    return dataset_train_with_running_tot, y_train, dataset_test_with_running_tot, y_test
+    return train[ predictive_cols ], y_train, test[ predictive_cols ], y_test
 
 train_paths = glob.glob("./trainset_*.csv")
 test_paths = glob.glob("./testset_*.csv")
@@ -734,10 +730,12 @@ testset = pd.read_csv(test_paths[0])
 # print('\n', trainset.head(), '\n')
 # print('\n', testset.head(), '\n')
 
-X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
-                                                                               features_only=True, only_outcomes = True)
+# X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
+#                                                                                features_only=True, only_outcomes = True)
 
-# # X_train_run_tot, y_train, X_test_run_tot, y_test if only_outcomes False
+X_train_run_tot, y_train, X_test_run_tot, y_test = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
+                                                                               features_only=True, only_outcomes = False)
 print('\n', X_train_run_tot.head(), '\n')
+# X_train_run_tot.HomeTeam.isin(['Brighton', 'Burnley', 'Cardiff', 'Crystal Palace', 'Fulham'])
 # city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
 # print('\n', city, '\n')
