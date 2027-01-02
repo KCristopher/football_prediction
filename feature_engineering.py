@@ -775,13 +775,21 @@ def main():
 
     args = parser.parse_args()
 
-    train_df = pd.read_csv(args.train_file)
-    test_df = pd.read_csv(args.test_file)
+    cols = [
+    'Div', 'Date', 'HomeTeam', 'AwayTeam',
+    'FTHG', 'FTAG', 'HTHG', 'HTAG', 'HTR',
+    'Referee', 'HS', 'AS', 'HST', 'AST',
+    'HF', 'AF', 'HC', 'AC', 'HY', 'AY',
+    'HR', 'AR', 'FTR'
+]
+
+    train_df = pd.read_csv(args.train_file)[cols]
+    test_df = pd.read_csv(args.test_file)[cols]
 
     X_train, y_train, X_test, y_test = perform_feature_engineering(train_df, test_df)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     X_train.to_csv(args.output_dir / f"X_train_{timestamp}.csv")
     y_train.to_csv(args.output_dir / f"y_train_{timestamp}.csv")
