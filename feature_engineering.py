@@ -1,6 +1,9 @@
 import pandas as pd
 import numpy as np
 import glob
+import argparse
+from pathlib import Path
+from datetime import datetime
 
 
 def ensure_datetime(df, date_col='Date'):
@@ -729,10 +732,10 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
 
     return train[ predictive_cols ], y_train, test[ predictive_cols ], y_test
 
-train_paths = glob.glob("./trainset_*.csv")
-test_paths = glob.glob("./testset_*.csv")
-trainset = pd.read_csv(train_paths[0])
-testset = pd.read_csv(test_paths[0])
+# train_paths = glob.glob("./trainset_*.csv")
+# test_paths = glob.glob("./testset_*.csv")
+# trainset = pd.read_csv(train_paths[0])
+# testset = pd.read_csv(test_paths[0])
 
 # print('\n', trainset.head(), '\n')
 # print('\n', testset.head(), '\n')
@@ -740,9 +743,54 @@ testset = pd.read_csv(test_paths[0])
 # X_train_run_tot, X_test_run_tot    = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
 #                                                                                features_only=True, only_outcomes = True)
 
-X_train_run_tot, y_train, X_test_run_tot, y_test = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
-                                                                               features_only=True, only_outcomes = False)
+# X_train_run_tot, y_train, X_test_run_tot, y_test = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
+#                                                                                features_only=True, only_outcomes = False)
 # X_train_run_tot.sample(n=10).to_csv('X_train_run_tot.csv', index=True)
 # X_train_run_tot.HomeTeam.isin(['Brighton', 'Burnley', 'Cardiff', 'Crystal Palace', 'Fulham'])
 # city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
 # print('\n', city, '\n')
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Football feature engineering pipeline"
+    )
+
+    parser.add_argument(
+        "train_file",
+        nargs="?",
+        default="data/trainset_2026-12-28 00-41-07.csv"
+    )
+
+    parser.add_argument(
+        "test_file",
+        nargs="?",
+        default="data/testset_2026-12-28 00-41-07.csv"
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/processed")
+    )
+
+    args = parser.parse_args()
+
+    train_df = pd.read_csv(args.train_file)
+    test_df = pd.read_csv(args.test_file)
+
+    X_train, y_train, X_test, y_test = perform_feature_engineering(train_df, test_df)
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    X_train.to_csv(args.output_dir / f"X_train_{timestamp}.csv")
+    y_train.to_csv(args.output_dir / f"y_train_{timestamp}.csv")
+    X_test.to_csv(args.output_dir / f"X_test_{timestamp}.csv")
+    y_test.to_csv(args.output_dir / f"y_test_{timestamp}.csv")
+
+    print(f"Input shapes: train-{train_df.shape}, test-{test_df.shape}")
+    print(f"Output shapes: train-{X_train.shape}, test-{X_test.shape}")
+
+
+if __name__ == "__main__":
+    main()
