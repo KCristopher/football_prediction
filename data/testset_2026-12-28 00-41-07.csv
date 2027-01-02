@@ -1,0 +1,134 @@
+Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,HTHG,HTAG,HTR,Referee,HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR,DateNum,FTR
+E0,3/2/19,Leicester,Man United,0,1,0,1,A,M Dean,17,10,6,6,14,9,7,2,4,4,0,0,736968,A
+E0,3/2/19,Man City,Arsenal,3,1,2,1,H,M Atkinson,19,4,12,2,11,8,4,2,1,1,0,0,736968,H
+E0,4/2/19,West Ham,Liverpool,1,1,1,1,D,K Friend,13,11,2,6,9,11,2,5,1,1,0,0,736969,D
+E0,6/2/19,Everton,Man City,0,2,0,1,A,C Pawson,4,15,1,4,12,6,5,6,1,1,0,0,736971,A
+E0,9/2/19,Brighton,Burnley,1,3,0,1,A,S Attwell,16,9,6,5,8,7,9,3,1,1,0,0,736974,A
+E0,9/2/19,Crystal Palace,West Ham,1,1,0,1,A,C Pawson,25,6,5,4,12,9,10,4,3,0,0,0,736974,D
+E0,9/2/19,Fulham,Man United,0,3,0,2,A,P Tierney,15,15,3,7,14,9,5,4,3,2,0,0,736974,A
+E0,9/2/19,Huddersfield,Arsenal,1,2,0,2,A,J Moss,15,9,6,4,17,12,5,0,3,2,0,0,736974,A
+E0,9/2/19,Liverpool,Bournemouth,3,0,2,0,H,A Taylor,20,12,9,2,14,6,8,5,2,2,0,0,736974,H
+E0,9/2/19,Southampton,Cardiff,1,2,0,0,D,M Atkinson,14,6,7,3,15,12,8,2,3,3,0,0,736974,A
+E0,9/2/19,Watford,Everton,1,0,0,0,D,L Probert,7,9,2,4,21,10,8,2,2,0,0,1,736974,H
+E0,10/2/19,Man City,Chelsea,6,0,4,0,H,M Dean,15,12,9,4,9,13,2,2,1,2,0,0,736975,H
+E0,10/2/19,Tottenham,Leicester,3,1,1,0,H,M Oliver,12,20,5,9,11,4,2,9,3,1,0,0,736975,H
+E0,11/2/19,Wolves,Newcastle,1,1,0,0,D,G Scott,22,9,6,3,7,9,13,1,1,3,0,0,736976,D
+E0,22/2/19,Cardiff,Watford,1,5,0,1,A,S Hooper,15,12,6,7,10,11,3,3,1,2,0,0,736987,A
+E0,22/2/19,West Ham,Fulham,3,1,2,1,H,L Mason,21,8,7,5,11,11,12,0,1,1,0,0,736987,H
+E0,23/2/19,Bournemouth,Wolves,1,1,1,0,H,R East,10,10,3,2,10,15,9,8,4,5,0,0,736988,D
+E0,23/2/19,Burnley,Tottenham,2,1,0,0,D,M Dean,10,17,4,6,9,12,7,6,1,3,0,0,736988,H
+E0,23/2/19,Leicester,Crystal Palace,1,4,0,1,A,A Taylor,27,7,5,5,7,14,8,3,2,1,0,0,736988,A
+E0,23/2/19,Newcastle,Huddersfield,2,0,0,0,D,K Friend,29,3,12,1,11,7,12,0,2,0,0,1,736988,H
+E0,24/2/19,Arsenal,Southampton,2,0,2,0,H,G Scott,12,10,4,4,7,14,6,4,0,0,0,0,736989,H
+E0,24/2/19,Man United,Liverpool,0,0,0,0,D,M Oliver,6,7,3,1,15,17,3,7,1,3,0,0,736989,D
+E0,26/2/19,Cardiff,Everton,0,3,0,1,A,K Friend,6,12,0,4,12,12,3,4,3,1,0,0,736991,A
+E0,26/2/19,Huddersfield,Wolves,1,0,0,0,D,D Coote,15,7,3,0,10,10,3,5,2,2,0,0,736991,H
+E0,26/2/19,Leicester,Brighton,2,1,1,0,H,L Probert,19,15,3,3,6,4,4,8,1,1,0,0,736991,H
+E0,26/2/19,Newcastle,Burnley,2,0,2,0,H,C Pawson,12,12,3,2,8,8,4,7,1,3,0,0,736991,H
+E0,27/2/19,Arsenal,Bournemouth,5,1,2,1,H,C Kavanagh,16,13,6,5,11,9,9,4,2,2,0,0,736992,H
+E0,27/2/19,Chelsea,Tottenham,2,0,0,0,D,A Marriner,11,9,1,0,7,14,2,2,1,1,0,0,736992,H
+E0,27/2/19,Crystal Palace,Man United,1,3,0,1,A,M Atkinson,17,13,2,4,8,9,5,6,2,3,0,0,736992,A
+E0,27/2/19,Liverpool,Watford,5,0,2,0,H,G Scott,19,5,10,3,5,7,6,4,0,2,0,0,736992,H
+E0,27/2/19,Man City,West Ham,1,0,0,0,D,S Attwell,20,2,7,1,2,6,12,2,0,2,0,0,736992,H
+E0,27/2/19,Southampton,Fulham,2,0,2,0,H,A Taylor,14,14,4,4,15,13,7,4,0,1,0,0,736992,H
+E0,2/3/19,Bournemouth,Man City,0,1,0,0,D,K Friend,0,23,0,7,7,7,0,14,1,2,0,0,736997,A
+E0,2/3/19,Brighton,Huddersfield,1,0,0,0,D,M Dean,13,6,4,4,11,6,6,3,2,2,0,0,736997,H
+E0,2/3/19,Burnley,Crystal Palace,1,3,0,1,A,L Probert,18,10,4,4,9,9,8,5,1,2,0,0,736997,A
+E0,2/3/19,Man United,Southampton,3,2,0,1,A,S Attwell,16,6,6,3,7,10,9,7,2,1,0,0,736997,H
+E0,2/3/19,Tottenham,Arsenal,1,1,0,1,A,A Taylor,10,9,3,4,15,14,3,4,3,2,0,1,736997,D
+E0,2/3/19,West Ham,Newcastle,2,0,2,0,H,C Kavanagh,10,17,4,2,8,14,1,6,3,4,0,0,736997,H
+E0,2/3/19,Wolves,Cardiff,2,0,2,0,H,A Marriner,13,12,6,4,11,6,7,8,1,2,0,0,736997,H
+E0,3/3/19,Everton,Liverpool,0,0,0,0,D,M Atkinson,7,10,3,3,12,10,3,7,1,2,0,0,736998,D
+E0,3/3/19,Fulham,Chelsea,1,2,1,2,A,G Scott,12,20,5,7,11,10,5,4,2,1,0,0,736998,A
+E0,3/3/19,Watford,Leicester,2,1,1,0,H,J Moss,6,14,5,2,15,12,1,5,5,1,0,0,736998,H
+E0,9/3/19,Cardiff,West Ham,2,0,1,0,H,G Scott,16,9,7,2,7,12,7,5,2,1,0,0,737004,H
+E0,9/3/19,Crystal Palace,Brighton,1,2,0,1,A,C Pawson,15,4,3,3,8,18,8,0,1,5,0,0,737004,A
+E0,9/3/19,Huddersfield,Bournemouth,0,2,0,1,A,A Taylor,8,8,1,5,14,9,6,5,3,1,0,0,737004,A
+E0,9/3/19,Leicester,Fulham,3,1,1,0,H,D Coote,18,6,8,3,9,13,6,5,0,2,0,0,737004,H
+E0,9/3/19,Man City,Watford,3,1,0,0,D,P Tierney,19,2,9,1,11,7,9,1,1,1,0,0,737004,H
+E0,9/3/19,Newcastle,Everton,3,2,0,2,A,L Mason,19,7,7,3,13,10,8,2,3,1,0,0,737004,H
+E0,9/3/19,Southampton,Tottenham,2,1,0,1,A,K Friend,12,16,4,5,16,9,1,10,4,2,0,0,737004,H
+E0,10/3/19,Arsenal,Man United,2,0,1,0,H,J Moss,14,14,3,4,12,18,5,2,2,2,0,0,737005,H
+E0,10/3/19,Chelsea,Wolves,1,1,0,0,D,M Oliver,22,2,6,1,8,14,13,0,1,4,0,0,737005,D
+E0,10/3/19,Liverpool,Burnley,4,2,2,1,H,A Marriner,23,3,5,2,4,7,7,3,2,0,0,0,737005,H
+E0,16/3/19,Bournemouth,Newcastle,2,2,0,1,A,M Dean,10,12,3,4,9,12,6,6,3,2,0,0,737011,D
+E0,16/3/19,Burnley,Leicester,1,2,1,1,D,M Oliver,13,9,2,4,9,10,9,3,1,1,0,1,737011,A
+E0,16/3/19,West Ham,Huddersfield,4,3,1,2,A,J Moss,16,15,5,5,7,15,5,8,0,2,0,0,737011,H
+E0,17/3/19,Everton,Chelsea,2,0,0,0,D,A Taylor,15,16,8,5,17,9,3,4,1,2,0,0,737012,H
+E0,17/3/19,Fulham,Liverpool,1,2,0,1,A,C Pawson,7,16,2,6,11,7,1,10,2,1,0,0,737012,A
+E0,30/3/19,Brighton,Southampton,0,1,0,0,D,M Oliver,14,8,1,2,8,10,6,5,1,2,0,0,737025,A
+E0,30/3/19,Burnley,Wolves,2,0,1,0,H,C Kavanagh,5,8,1,1,12,10,1,5,1,1,0,0,737025,H
+E0,30/3/19,Crystal Palace,Huddersfield,2,0,0,0,D,L Probert,19,15,5,5,10,7,5,5,0,0,0,0,737025,H
+E0,30/3/19,Fulham,Man City,0,2,0,2,A,K Friend,5,24,0,7,4,12,0,11,2,0,0,0,737025,A
+E0,30/3/19,Leicester,Bournemouth,2,0,1,0,H,L Mason,18,8,4,2,6,12,6,1,0,2,0,0,737025,H
+E0,30/3/19,Man United,Watford,2,1,1,0,H,S Attwell,8,20,5,8,14,9,3,5,1,2,0,0,737025,H
+E0,30/3/19,West Ham,Everton,0,2,0,2,A,P Tierney,3,17,1,9,7,14,4,9,1,1,0,0,737025,A
+E0,1/4/19,Arsenal,Newcastle,2,0,1,0,H,A Taylor,7,3,4,1,11,10,6,2,2,0,0,0,737026,H
+E0,31/3/19,Cardiff,Chelsea,1,2,0,0,D,C Pawson,8,21,3,3,8,14,2,7,2,3,0,0,737026,A
+E0,31/3/19,Liverpool,Tottenham,2,1,1,0,H,M Atkinson,14,11,3,2,5,8,10,3,0,1,0,0,737026,H
+E0,2/4/19,Watford,Fulham,4,1,1,1,D,R East,15,17,7,7,12,5,6,4,3,2,0,0,737027,H
+E0,2/4/19,Wolves,Man United,2,1,1,1,D,M Dean,9,18,2,4,5,11,3,5,1,2,0,1,737027,H
+E0,3/4/19,Chelsea,Brighton,3,0,1,0,H,G Scott,17,3,4,1,5,9,7,1,0,0,0,0,737028,H
+E0,3/4/19,Man City,Cardiff,2,0,2,0,H,J Moss,27,4,11,1,3,17,7,4,0,3,0,0,737028,H
+E0,3/4/19,Tottenham,Crystal Palace,2,0,0,0,D,A Marriner,26,5,10,1,8,5,8,2,1,0,0,0,737028,H
+E0,5/4/19,Southampton,Liverpool,1,3,1,1,D,P Tierney,11,17,1,5,8,7,7,5,2,4,0,0,737030,A
+E0,6/4/19,Bournemouth,Burnley,1,3,1,2,A,M Atkinson,10,11,2,3,12,16,3,6,2,3,0,0,737031,A
+E0,6/4/19,Huddersfield,Leicester,1,4,0,1,A,D Coote,10,18,4,9,13,11,8,5,3,0,0,0,737031,A
+E0,6/4/19,Newcastle,Crystal Palace,0,1,0,0,D,S Attwell,18,3,5,1,12,13,9,4,1,2,0,0,737031,A
+E0,7/4/19,Everton,Arsenal,1,0,1,0,H,K Friend,23,7,6,2,8,9,9,6,1,4,0,0,737032,H
+E0,8/4/19,Chelsea,West Ham,2,0,1,0,H,C Kavanagh,16,9,7,2,8,7,7,4,2,1,0,0,737033,H
+E0,12/4/19,Leicester,Newcastle,0,1,0,1,A,C Kavanagh,12,11,5,5,6,10,2,3,2,3,0,0,737037,A
+E0,13/4/19,Brighton,Bournemouth,0,5,0,1,A,K Friend,8,14,1,7,10,6,4,1,2,4,1,0,737038,A
+E0,13/4/19,Burnley,Cardiff,2,0,1,0,H,M Dean,14,14,7,2,7,10,8,4,2,3,0,0,737038,H
+E0,13/4/19,Fulham,Everton,2,0,0,0,D,L Probert,12,8,5,1,8,10,7,3,2,1,0,0,737038,H
+E0,13/4/19,Man United,West Ham,2,1,1,0,H,G Scott,14,18,4,4,14,5,3,11,1,1,0,0,737038,H
+E0,13/4/19,Southampton,Wolves,3,1,2,1,H,J Moss,13,17,6,2,13,8,4,9,1,3,0,0,737038,H
+E0,13/4/19,Tottenham,Huddersfield,4,0,2,0,H,L Mason,22,7,5,1,10,12,4,2,2,2,0,0,737038,H
+E0,14/4/19,Crystal Palace,Man City,1,3,0,1,A,M Atkinson,7,20,3,6,5,11,2,9,0,0,0,0,737039,A
+E0,14/4/19,Liverpool,Chelsea,2,0,0,0,D,M Oliver,15,6,7,3,5,9,9,2,0,1,0,0,737039,H
+E0,15/4/19,Watford,Arsenal,0,1,0,1,A,C Pawson,11,19,3,6,12,8,6,4,2,0,1,0,737040,A
+E0,16/4/19,Brighton,Cardiff,0,2,0,1,A,A Marriner,14,10,2,3,11,13,5,4,0,1,0,0,737041,A
+E0,20/4/19,Bournemouth,Fulham,0,1,0,0,D,D Coote,15,17,5,5,11,18,3,7,1,3,0,0,737045,A
+E0,20/4/19,Huddersfield,Watford,1,2,0,1,A,R East,13,11,3,6,15,9,2,2,2,2,0,0,737045,A
+E0,20/4/19,Man City,Tottenham,1,0,1,0,H,M Oliver,15,10,4,4,11,11,4,4,1,2,0,0,737045,H
+E0,20/4/19,Newcastle,Southampton,3,1,2,0,H,A Taylor,15,15,6,3,5,11,4,11,0,2,0,0,737045,H
+E0,20/4/19,West Ham,Leicester,2,2,1,0,H,L Probert,11,11,3,5,8,9,6,8,2,0,0,0,737045,D
+E0,20/4/19,Wolves,Brighton,0,0,0,0,D,C Pawson,22,5,5,0,0,8,14,1,0,1,0,0,737045,D
+E0,21/4/19,Arsenal,Crystal Palace,2,3,0,1,A,J Moss,12,16,5,7,15,12,8,3,4,1,0,0,737046,A
+E0,21/4/19,Cardiff,Liverpool,0,2,0,0,D,M Atkinson,7,17,2,6,6,5,5,10,1,1,0,0,737046,A
+E0,21/4/19,Everton,Man United,4,0,2,0,H,P Tierney,15,7,8,1,11,7,10,2,1,1,0,0,737046,H
+E0,22/4/19,Chelsea,Burnley,2,2,2,2,D,K Friend,22,6,9,3,9,4,10,1,2,1,0,0,737047,D
+E0,23/4/19,Tottenham,Brighton,1,0,0,0,D,C Kavanagh,29,6,5,1,7,13,6,3,1,2,0,0,737048,H
+E0,23/4/19,Watford,Southampton,1,1,0,1,A,M Dean,15,8,4,4,10,14,3,4,5,2,0,0,737048,D
+E0,24/4/19,Man United,Man City,0,2,0,0,D,A Marriner,12,8,1,5,10,10,1,1,2,2,0,0,737049,A
+E0,24/4/19,Wolves,Arsenal,3,1,3,0,H,S Attwell,11,11,3,1,12,9,5,5,2,3,0,0,737049,H
+E0,26/4/19,Liverpool,Huddersfield,5,0,3,0,H,K Friend,21,5,7,1,5,14,4,4,0,0,0,0,737051,H
+E0,27/4/19,Brighton,Newcastle,1,1,0,1,A,M Dean,9,9,2,1,7,10,7,4,2,3,0,0,737052,D
+E0,27/4/19,Crystal Palace,Everton,0,0,0,0,D,L Mason,8,22,0,3,9,15,5,10,2,0,0,0,737052,D
+E0,27/4/19,Fulham,Cardiff,1,0,0,0,D,C Kavanagh,8,13,2,8,10,8,10,3,0,0,0,0,737052,H
+E0,27/4/19,Southampton,Bournemouth,3,3,1,2,A,G Scott,22,9,7,5,8,9,9,3,2,1,0,0,737052,D
+E0,27/4/19,Tottenham,West Ham,0,1,0,0,D,A Taylor,14,16,4,7,3,8,2,7,0,2,0,0,737052,A
+E0,27/4/19,Watford,Wolves,1,2,0,1,A,S Hooper,10,11,1,4,10,11,4,5,3,2,0,0,737052,A
+E0,28/4/19,Burnley,Man City,0,1,0,0,D,P Tierney,2,25,0,7,5,7,0,6,1,1,0,0,737053,A
+E0,28/4/19,Leicester,Arsenal,3,0,0,0,D,M Oliver,24,6,12,1,13,13,8,6,3,1,0,1,737053,H
+E0,28/4/19,Man United,Chelsea,1,1,1,1,D,M Atkinson,7,16,5,3,9,14,6,6,3,2,0,0,737053,D
+E0,3/5/19,Everton,Burnley,2,0,2,0,H,C Kavanagh,20,5,6,1,8,9,8,1,0,2,0,0,737058,H
+E0,4/5/19,Bournemouth,Tottenham,1,0,0,0,D,C Pawson,20,11,6,5,11,12,10,6,1,5,0,2,737059,H
+E0,4/5/19,Cardiff,Crystal Palace,2,3,1,2,A,M Oliver,18,21,8,7,14,11,10,5,0,0,0,0,737059,A
+E0,4/5/19,Newcastle,Liverpool,2,3,1,2,A,A Marriner,14,11,7,4,10,4,2,3,1,1,0,0,737059,A
+E0,4/5/19,West Ham,Southampton,3,0,1,0,H,S Attwell,17,11,6,1,2,11,2,7,1,1,0,0,737059,H
+E0,4/5/19,Wolves,Fulham,1,0,0,0,D,J Moss,19,6,6,2,10,15,7,1,1,3,0,0,737059,H
+E0,5/5/19,Arsenal,Brighton,1,1,1,0,H,A Taylor,20,11,8,5,9,14,16,3,5,2,0,0,737060,D
+E0,5/5/19,Chelsea,Watford,3,0,0,0,D,P Tierney,19,15,9,3,6,12,6,6,0,1,0,0,737060,H
+E0,5/5/19,Huddersfield,Man United,1,1,0,1,A,L Mason,7,23,3,7,10,10,3,7,1,1,0,0,737060,D
+E0,6/5/19,Man City,Leicester,1,0,0,0,D,M Dean,19,7,5,2,12,5,11,0,3,2,0,0,737061,H
+E0,12/5/19,Brighton,Man City,1,4,1,2,A,M Oliver,6,20,2,9,12,8,2,6,0,0,0,0,737067,A
+E0,12/5/19,Burnley,Arsenal,1,3,0,0,D,M Dean,14,17,5,6,11,3,4,5,5,1,0,0,737067,A
+E0,12/5/19,Crystal Palace,Bournemouth,5,3,3,1,H,R East,17,16,8,8,11,8,4,4,3,0,0,0,737067,H
+E0,12/5/19,Fulham,Newcastle,0,4,0,2,A,K Friend,16,13,2,6,6,8,5,5,1,0,0,0,737067,A
+E0,12/5/19,Leicester,Chelsea,0,0,0,0,D,A Taylor,9,14,3,4,9,8,4,5,0,1,0,0,737067,D
+E0,12/5/19,Liverpool,Wolves,2,0,1,0,H,M Atkinson,13,7,5,2,3,11,4,1,0,2,0,0,737067,H
+E0,12/5/19,Man United,Cardiff,0,2,0,1,A,J Moss,26,13,10,4,9,6,11,2,3,3,0,0,737067,A
+E0,12/5/19,Southampton,Huddersfield,1,1,1,0,H,L Probert,10,10,3,3,8,6,4,3,0,1,0,0,737067,D
+E0,12/5/19,Tottenham,Everton,2,2,1,0,H,A Marriner,11,17,3,9,10,13,7,4,0,2,0,0,737067,D
+E0,12/5/19,Watford,West Ham,1,4,0,2,A,C Kavanagh,17,16,8,9,10,10,7,2,1,0,1,0,737067,A
