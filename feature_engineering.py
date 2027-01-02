@@ -689,10 +689,14 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
 
     
     
+    # print(dataset_with_running_tot.columns, dataset_with_running_tot.index)
+    # print()
+    # print(combined_with_outcomes.columns, combined_with_outcomes.index)
 
     
 
-    dataset_with_run_tot_plus_outcomes = pd.merge(dataset_with_running_tot, combined_with_outcomes, left_index=True, right_index=True)
+    dataset_with_run_tot_plus_outcomes = pd.merge(dataset_with_running_tot.reset_index(), combined_with_outcomes.reset_index(),\
+                                                  on=keys, validate='one_to_one')
 
     predictive_cols = [c for c in dataset_with_run_tot_plus_outcomes.columns if\
                        ( c.endswith("_last_{}".format( n ) ) ) and ( ( 'home' in c ) or ( 'away' in c ) ) ]
@@ -703,6 +707,9 @@ def perform_feature_engineering(dataset_train, dataset_test, col_names = None, n
 
     train = dataset_with_run_tot_plus_outcomes.merge(train_keys, on=keys, validate='one_to_one')
     test = dataset_with_run_tot_plus_outcomes.merge(test_keys, on=keys, validate='one_to_one')
+
+    train.set_index('Game', inplace=True)
+    test.set_index('Game', inplace=True)
 
     y_train = train[outcome_col_name].copy()
     y_test = test[outcome_col_name].copy()
@@ -735,7 +742,7 @@ testset = pd.read_csv(test_paths[0])
 
 X_train_run_tot, y_train, X_test_run_tot, y_test = perform_feature_engineering(trainset, testset, outcome = ["W", "Draw", "L"], col_names = ['FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC', 'HF', 'AF', 'HY', 'AY' ] ,\
                                                                                features_only=True, only_outcomes = False)
-print('\n', X_train_run_tot.head(), '\n')
+# X_train_run_tot.sample(n=10).to_csv('X_train_run_tot.csv', index=True)
 # X_train_run_tot.HomeTeam.isin(['Brighton', 'Burnley', 'Cardiff', 'Crystal Palace', 'Fulham'])
 # city = trainset[( trainset.HomeTeam == "Man City" ) | ( trainset.AwayTeam == "Man City" )]
 # print('\n', city, '\n')
